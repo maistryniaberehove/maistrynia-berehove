@@ -174,31 +174,7 @@
             <label class="flex items-center justify-between font-bold">{{ 'admin.isFeatured' | transloco }} <input formControlName="isFeatured" type="checkbox" class="h-5 w-5 accent-[var(--garden-500)]" /></label>
             <p class="mb-4 text-xs text-[var(--kraft-500)]">{{ 'admin.isFeaturedHint' | transloco }}</p>
             <label class="flex items-center justify-between font-bold">{{ 'admin.isAvailable' | transloco }} <input formControlName="isAvailable" type="checkbox" class="h-5 w-5 accent-[var(--garden-500)]" /></label>
-            <p class="mb-4 text-xs text-[var(--kraft-500)]">{{ 'admin.isAvailableHint' | transloco }}</p>
-            <p class="mb-2 font-bold">{{ 'admin.strength' | transloco }}</p>
-            <p class="mb-2 text-xs text-[var(--kraft-500)]">{{ 'admin.strengthHint' | transloco }}</p>
-            <div class="flex flex-wrap items-center gap-1">
-              <button
-                type="button"
-                class="rounded-lg border px-2.5 py-1.5 text-xs font-bold"
-                [class.border-[var(--garden-500)]]="form.controls.strength.value === null"
-                [class.bg-[var(--garden-100)]]="form.controls.strength.value === null"
-                [class.border-[var(--kraft-400)]]="form.controls.strength.value !== null"
-                (click)="form.controls.strength.setValue(null)"
-              >{{ 'admin.strengthNone' | transloco }}</button>
-              @for (level of strengthLevels; track level) {
-                <button
-                  type="button"
-                  class="grid size-9 place-items-center rounded-lg"
-                  [style.color]="flameColor(level)"
-                  [attr.aria-label]="'admin.strengthLevel' | transloco: { value: level }"
-                  [attr.aria-pressed]="form.controls.strength.value === level"
-                  (click)="form.controls.strength.setValue(level)"
-                >
-                  <app-icon name="flame" [size]="20" [filled]="(form.controls.strength.value ?? 0) >= level" />
-                </button>
-              }
-            </div>
+            <p class="text-xs text-[var(--kraft-500)]">{{ 'admin.isAvailableHint' | transloco }}</p>
           </section>
 
           <div class="flex gap-3">

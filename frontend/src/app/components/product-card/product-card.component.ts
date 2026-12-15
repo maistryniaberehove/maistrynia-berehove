@@ -19,7 +19,6 @@ import {
   pickCheapestVariant,
 } from '../../models/catalog.models';
 import { sanitizeImageUrl } from '../../utils/sanitize-image-url';
-import { ProductStrengthComponent } from '../product-strength/product-strength.component';
 
 export type ProductCardAddEvent = {
   productId: number;
@@ -28,7 +27,7 @@ export type ProductCardAddEvent = {
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, TranslocoPipe, ProductStrengthComponent],
+  imports: [RouterLink, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block h-full',

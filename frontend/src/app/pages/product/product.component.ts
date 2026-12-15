@@ -28,7 +28,6 @@ import { environment } from '../../../environments/environment';
 import { IconComponent } from '../../components/icon/icon.component';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
-import { ProductStrengthComponent } from '../../components/product-strength/product-strength.component';
 import { LocaleService } from '../../i18n/locale.service';
 import { resolveSeoDescription, SeoService } from '../../i18n/seo.service';
 import {
@@ -54,7 +53,6 @@ const BREADCRUMB_JSON_LD_ID = 'maistrynia-breadcrumb-jsonld';
     IconComponent,
     NavbarComponent,
     ProductCardComponent,
-    ProductStrengthComponent,
     RouterLink,
     TranslocoPipe,
   ],

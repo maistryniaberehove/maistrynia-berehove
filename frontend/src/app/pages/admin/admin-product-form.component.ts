@@ -4,8 +4,6 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
-import { IconComponent } from '../../components/icon/icon.component';
-import { productStrengthColor } from '../../components/product-strength/product-strength.component';
 import {
   AdminProduct,
   SaveProductRequest,
@@ -57,14 +55,9 @@ function mergeVariantsOntoPresets(
   return rows;
 }
 
-function toStrength(value: number | string | null | undefined): number | null {
-  const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed >= 1 && parsed <= 5 ? parsed : null;
-}
-
 @Component({
   selector: 'app-admin-product-form',
-  imports: [ReactiveFormsModule, TranslocoPipe, IconComponent],
+  imports: [ReactiveFormsModule, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-product-form.component.html',
   styleUrl: './admin-product-form.component.css',
@@ -89,13 +82,7 @@ export class AdminProductFormComponent {
   readonly descTab = signal<'ua' | 'en'>('ua');
   readonly variantRows = signal<VariantRow[]>(emptyVariantRows());
   readonly variantError = signal<string | null>(null);
-  protected readonly strengthLevels = [1, 2, 3, 4, 5] as const;
-
-  protected flameColor(level: number): string {
-    const strength = this.form.controls.strength.value ?? 0;
-    if (level > strength) return 'var(--kraft-300)';
-    return productStrengthColor(strength);
-  }
+  private existingStrength: number | null = null;
   private readonly failedImageUrls = signal(new Set<string>());
   private dragFrom: number | null = null;
 
@@ -110,7 +97,6 @@ export class AdminProductFormComponent {
     isActive: [true],
     isFeatured: [false],
     isAvailable: [true],
-    strength: this.fb.control<number | null>(null),
   });
   readonly slug = () =>
     this.form.controls.nameUk.value
@@ -205,8 +191,8 @@ export class AdminProductFormComponent {
       isActive: product.isActive,
       isFeatured: product.isFeatured,
       isAvailable: product.isAvailable,
-      strength: toStrength(product.strength),
     });
+    this.existingStrength = product.strength ?? null;
     this.variantRows.set(mergeVariantsOntoPresets(product.variants));
     const urls = product.imageUrls?.length
       ? [...product.imageUrls]
@@ -341,7 +327,7 @@ export class AdminProductFormComponent {
       isActive: value.isActive,
       isFeatured: value.isFeatured,
       isAvailable: value.isAvailable,
-      strength: toStrength(value.strength),
+      strength: this.existingStrength,
     };
     const request = this.id ? this.admin.updateProduct(this.id, payload) : this.admin.createProduct(payload);
     request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
