@@ -234,7 +234,6 @@
     "photoFallback": "product photo",
     "thumbnails": "Thumbnails",
     "packaging": "Pack size:",
-    "naturalClaim": "100% natural ingredients",
     "description": "Description",
     "weight": "{{weight}} {{unit}}",
     "variants": "Pack sizes",
