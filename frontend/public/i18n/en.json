@@ -1,7 +1,7 @@
 {
   "brand": "Maistrynia",
   "seo": {
-    "description": "Online shop of natural spices, signature blends, and teas. Delivery across Ukraine via Nova Poshta and Ukrposhta."
+    "description": "Online shop for craft supplies and kits. Delivery across Ukraine via Nova Poshta and Ukrposhta."
   },
   "notFound": {
     "title": "Page not found",
@@ -46,7 +46,7 @@
   "paymentDelivery": {
     "eyebrow": "Payment & delivery",
     "title": "Payment & delivery",
-    "intro": "We care about getting your favourite spices to you quickly, and making ordering as easy as possible.",
+    "intro": "We make it easy to order craft supplies and get them delivered quickly.",
     "deliveryTitle": "Delivery terms",
     "npTitle": "Nova Poshta (across Ukraine)",
     "npBody": "Delivery to a branch, parcel locker, or courier to your address.",
@@ -91,7 +91,7 @@
     "eyebrow": "News",
     "title": "News",
     "docTitle": "News · Maistrynia",
-    "subtitle": "Recipes, tips, and stories about spices and real flavour.",
+    "subtitle": "Craft ideas, tutorials, and tips for choosing materials.",
     "featured": "Featured",
     "loading": "Loading news",
     "loadingDetail": "Loading article",
@@ -179,7 +179,7 @@
     "from": "from",
     "to": "to",
     "searchAria": "Search products",
-    "searchPlaceholder": "Search spices, blends, teas…",
+    "searchPlaceholder": "Search for threads, beads, kits…",
     "clearSearch": "Clear search",
     "sort": "Sort:",
     "sortAria": "Sort products",
